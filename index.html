@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a1019">
+<title>Бесконечная осада — мод для Героев Меча и Магии V</title>
+<meta name="description" content="Защищайте замок в «Героях Меча и Магии V: Повелители Орды». Ежедневные штурмы, восемь боссов и три дракона. Умения, артефакты и инструкции по запуску.">
+<meta property="og:title" content="Бесконечная осада • Герои Меча и Магии V">
+<meta property="og:description" content="Сколько волн выдержит ваш замок? Новый режим для «Повелителей Орды» с ежедневными осадами и случайными усилениями.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="img/haven-sunset.webp">
+<link rel="icon" href="crest.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/cg.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/haven-sunset.webp" as="image" fetchpriority="high">
+<link rel="stylesheet" href="style.css">
+<script defer src="items.js"></script>
+<script defer src="app.js"></script>
+<script defer src="questions.js"></script>
+<script defer src="feedback.js"></script>
+</head>
+<body id="top">
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true"><defs>
+<symbol id="get" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+<symbol id="prev" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+<symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="zoom" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M12 20Q7 17 2 19V5q5-2 10 1 5-3 10-1v14q-5-2-10 1V6"/></symbol>
+<symbol id="flourish" viewBox="0 0 174 22"><path d="M0 11h166m-87 0q29 0 47-6t23 1q2 4-5 3m-65 2q29 0 47 6t23-1q2-4-5-3"/><path d="m157 11 8-4 8 4-8 4zM107 11l8-3 8 3-8 3z" fill="currentColor"/></symbol>
+</defs></svg>
+<a class="skip" href="#about">К описанию режима</a>
+<header><div class="wrap bar">
+ <a href="#top" class="brand"><img src="crest.svg" alt="" width="48" height="55"><span>Бесконечная<br>осада</span></a>
+ <nav id="nav" aria-label="Основное меню">
+ <a href="#about">О режиме</a><a href="#fort">Оборона</a><a href="#skills">Умения</a><a href="#artifacts">Артефакты</a><a href="#bosses">Боссы</a><a href="#author">Об авторе</a><a href="#feedback">Обратная связь</a>
+ </nav>
+ <a class="btn outline small" href="#author"><svg><use href="#get"/></svg><span>Скачать мод</span></a>
+ <button class="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="nav"><i></i><i></i><i></i></button>
+</div></header>
+<main>
+<section class="hero" aria-labelledby="title">
+ <div class="art"></div>
+ <div class="wrap">
+  <div class="hero-copy">
+   <div class="eyebrow"><b></b> Герои Меча и Магии V <i></i> Повелители Орды</div>
+   <h1 id="title"><span>Бесконечная</span> <span>осада</span></h1>
+   <p>Новый режим обороны замка с элементами рогалика. Укрепляйте стены, собирайте армию и отбивайте всё более опасные волны врагов.</p>
+   <div class="actions">
+    <a href="#download" class="btn red action"><svg><use href="#book"/></svg><span>Как запустить</span></a>
+   </div>
+  </div>
+ </div>
+ <a class="scroll" href="#about" aria-label="К описанию режима"><span><svg><use href="#next"/></svg></span></a>
+</section>
+<section class="block about" id="about">
+ <div class="wrap">
+  <h2>Как проходит осада</h2>
+  <div class="cycle">
+   <article><img src="img/engineer_token.png" alt="" width="84" height="84"><h3>Укрепляйте город</h3><p>Отстраивайте замок, укрепляйте оборону и нанимайте войска, чтобы выстоять против волн противника.</p></article>
+   <article><img src="img/twin_blades.png" alt="" width="84" height="84"><h3>Отбивайте волны</h3><p>Нажмите «Конец хода», чтобы вызвать первую волну противников. Со второго дня каждое утро к стенам замка приходит новое войско. А каждый седьмой день — босс.</p></article>
+   <article><img src="img/tax_satchel.png" alt="" width="84" height="84"><h3>Получаете награду</h3><p>Горожане приносят золото и ресурсы за каждую победу. Враги на поле боя оставляют после себя сундуки с артефактами, золото и ресурсы.</p></article>
+  </div>
+  <div class="story" id="rules">
+   <div><span class="kicker">Правила режима</span>
+    <h3>Сколько волн выдержит ваш замок?</h3>
+   </div>
+   <p>В центре карты стоит ваш город. Каждый день его осаждает целая орда противников, а в конце каждой недели приходят огромные чудовища. С четверга по пятницу город осаждает вражеский герой с катапультой.</p>
+  </div>
+ </div>
+</section>
+<section class="block" id="fort"><div class="wrap">
+ <h2>Оборона замка</h2>
+ <p class="intro">Потратить руду на постройку или отдать инженеру? За пожертвование вы получаете на выбор случайные усиления от обычных до легендарных.</p>
+ <div class="buildings split">
+ <div id="structures"></div>
+ <figure><button class="panelpic" id="panelpic" aria-label="Открыть иллюстрацию здания"><img src="img/panel0.webp" width="1560" height="1144" alt="Карты усиления в ратуше" loading="lazy"><span class="zoom"><svg><use href="#zoom"/></svg></span></button><figcaption id="panel-caption">Ратуша · Пример интерфейса</figcaption></figure>
+ </div>
+</div></section>
+<section class="block tint" id="skills"><div class="wrap">
+ <h2>Умения героя</h2>
+ <p class="intro">Герой не покидает крепость, поэтому знакомые навыки работают иначе.</p>
+ <div class="tabbar" id="skill-tabs" role="group" aria-label="Выбор умений"></div>
+ <div id="skill-list" class="skill-list" aria-live="polite"></div>
+</div></section>
+<section class="block" id="artifacts"><div class="wrap">
+ <h2>Новые артефакты</h2>
+ <p class="intro">На месте рынка открылся склад. Обновляйте прилавок за золото или дождитесь нового дня. Со временем купцы привозят всё более редкие товары.</p>
+ <div class="tabbar" id="categories" role="group" aria-label="Фильтр артефактов"></div>
+ <div class="relics">
+  <div class="relic-display" id="relic-display">
+   <div class="aura"><img id="relic-img" alt="" width="128" height="128" loading="lazy"></div>
+   <div class="detail" aria-live="polite"><div class="kicker" id="relic-type"></div><h3 id="relic-title"></h3><p id="relic-desc"></p></div>
+  </div>
+  <div class="inventory" role="group" aria-label="Артефакты"></div>
+ </div>
+ <div class="pager" id="art-pager"></div>
+ <p class="legend">Чем больше легендарных предметов надето, тем сильнее эффект каждого из них.</p>
+</div></section>
+<section class="block tint" id="bosses"><div class="wrap">
+ <h2>Восемь боссов</h2>
+ <p class="intro">Первым всегда приходит Повелитель чертей. Остальные появляются в случайном порядке. Босс стоит вдали от стен и каждый ход применяет особые умения. Чтобы отбить волну, придётся убить его самого.</p>
+ <div class="boss-row" role="group" aria-label="Выбор босса"></div>
+ <div class="boss-info" aria-live="polite">
+   <div><h3 id="boss-name"></h3><p id="boss-text"></p></div>
+   <div class="soul"><img id="soul" alt="" width="92" height="92" loading="lazy"><div><span class="kicker">Дар камня души</span><h4 id="soul-skill"></h4></div></div>
+ </div>
+ <div class="pager" id="boss-pager"></div>
+ <p class="intro soul-note">Отнесите камень Заклинателю душ в таверне. Первый камень этого босса открывает новое умение. Любой камень можно потратить на улучшение изученного умения или получить +2 ко всем характеристикам героя.</p>
+</div>
+ <div class="finale">
+  <div class="dragonheads"><img src="img/greatdragon.png" loading="lazy" alt="Изумрудный дракон"><img src="img/blackdragon.png" loading="lazy" alt="Чёрный дракон"><img src="img/shadowdragon.png" loading="lazy" alt="Призрачный дракон"></div>
+  <h3>Три дракона и вечная осада</h3><p>После шестого побеждённого босса к городу летят три древних дракона. Если вы справитесь с ними, ваше основное приключение закончится, но при желании вы сможете и дальше оборонять замок от бесконечных волн противников.</p>
+ </div>
+</section>
+<section class="block" id="author" aria-labelledby="author-title">
+ <div class="wrap author-row">
+  <img class="seal" src="crest.svg" width="88" height="100" alt="" loading="lazy">
+  <div>
+   <h2 id="author-title">Об авторе</h2>
+   <p id="author-bio">Гена, он же <a href="https://www.twitch.tv/gangena" target="_blank" rel="noopener noreferrer">Gangena на Twitch</a>, снимал шуточные ролики по третьим «Героям». На стримах он играет в старые добрые игры, а для пятых «Героев» придумал «Бесконечную осаду».</p>
+  </div>
+ </div>
+</section>
+<section class="block tint" id="download" aria-labelledby="down-head"><div class="wrap">
+ <h2 id="down-head">Скачать мод</h2>
+ <div class="download-area">
+  <div id="file"><p>Ссылка на скачивание появится здесь, когда сборка будет доступна.</p></div>
+  <h3 class="howto" id="launch">Как запустить мод</h3>
+  <ol class="steps">
+   <li id="first-step">Откройте папку «Бесконечной осады» и запустите <code>bin\H5_Game_TD.exe</code>.</li>
+   <li>В главном меню нажмите <strong>«Оборонять замок»</strong>. Выберите город, сложность и героя.</li>
+   <li>Подготовьте город к первой атаке и нажмите <strong>«Конец хода»</strong>. Чтобы позже вернуться к последнему забегу, выберите «Продолжить» в главном меню.</li>
+  </ol>
+ </div>
+</div></section>
+<section class="block" id="feedback" aria-labelledby="feedback-title">
+ <div class="wrap">
+  <h2 id="feedback-title">Обратная связь</h2>
+  <p class="intro">Выберите тему и отметьте подходящие варианты. Мы соберём из ответов готовый текст. Его можно скопировать, отправка пока недоступна.</p>
+  <form id="survey" autocomplete="off" aria-label="Отзыв об игре">
+   <div id="topics"></div>
+   <div id="response" hidden>
+    <div id="questions"></div>
+    <aside id="summary" aria-labelledby="review-title">
+     <h3 id="review-title">Готовый текст</h3>
+     <textarea id="result" aria-labelledby="review-title" readonly rows="10" spellcheck="false"></textarea>
+     <p id="todo"></p>
+     <div class="review-actions">
+      <button class="btn outline" type="button" id="copy-review"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 8h12v14H8zM15 5V2H3v14h2"/></svg>Скопировать</button>
+      <button type="button" id="reset-review">Очистить</button>
+     </div>
+     <div id="confirm-reset" hidden>Очистить все ответы?
+      <button type="button" id="yes-reset">Да, очистить</button>
+      <button type="button" id="no-reset">Отмена</button>
+     </div>
+     <span role="status" id="copy-status"></span>
+     <p class="notice">Сайт пока не отправляет отзывы. Скопируйте текст и сохраните его у себя.</p>
+    </aside>
+    <a class="review-jump" href="#summary">К готовому тексту</a>
+   </div>
+  </form>
+ </div>
+</section>
+</main>
+<footer><div class="wrap"><img src="crest.svg" width="38" height="43" alt=""><div>Бесконечная осада <small>Неофициальная модификация для «Героев Меча и Магии V: Повелители Орды»</small></div><a href="#top">Наверх</a></div></footer>
+<dialog id="viewer" aria-label="Просмотр изображений">
+ <div class="viewer-body"><button class="exit" aria-label="Закрыть"><svg><use href="#close"/></svg></button>
+ <img id="large" alt=""><div class="viewer-label" aria-live="polite"></div><div class="pager" id="img-pager"></div></div>
+</dialog>
+</body></html>
