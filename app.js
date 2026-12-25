@@ -1,5 +1,5 @@
 "use strict";
-const releaseURL = "";
+
 const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
 const icon=id=>'<svg aria-hidden="true"><use href="#'+id+'"/></svg>';
 const img=(path,ext='png')=>'img/'+path+'.'+ext;
@@ -156,13 +156,4 @@ for(const row of $$('[role=group]')){
  const index=Array.from(row.children).indexOf(document.activeElement);
  const b=row.children[loop(index+n,row.children.length)];b.focus({preventScroll:true});b.click();
  })
-}
-if(releaseURL){
- $('#file').replaceChildren();
- $('.action').setAttribute('href','#author');
- $('.action span').textContent='Скачать мод';
- $('.action use').setAttribute('href','#get');
- const a=document.createElement('a');a.href=releaseURL;a.className='btn red';a.innerHTML=icon('get')+'Скачать сборку';a.rel='noopener noreferrer';$('#file').append(a);
- const meta=document.createElement('small');meta.textContent='Heroes V Endless Siege · RAR · 1,95 ГБ';$('#file').append(meta);
- $('#first-step').prepend('Распакуйте архив в отдельную папку. ');
 }

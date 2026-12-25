@@ -1,7 +1,9 @@
 (()=>{
 'use strict';
-const steps=siegeQuestions, fields=steps.flatMap(s=>s.fields);
-const $=id=>document.getElementById(id), form=$('survey'), result=$('result');
+const endpoint='';
+const send=document.getElementById('send-review');
+const steps=siegeQuestions.map(step=>step.step===6?{...step,title:'Сведения о вылете',show_if:{type:['bug']},fields:step.fields.filter(f=>!['att_save','att_shot'].includes(f.id))}:step), fields=steps.flatMap(s=>s.fields);
+const $=id=>document.getElementById(id), form=$('survey'), result={value:''};
 const sections=new Map(),fieldsUI=new Map();
 let answers={}, crashManual=false;
 function add(parent,tag,cls,text){
@@ -58,7 +60,7 @@ function build(){
    heading=add(part,'h3','',step.title);
    if(step.note)add(heading,'small','',step.note);
    hint=add(part,'p','hint',step.hint);hint.hidden=!step.hint;
-   if(step.step===6)add(part,'p','attach-note','Отметьте файлы, которые приложите к сообщению самостоятельно.');
+
   }
   for(const f of step.fields){
    f.step=step.step;
@@ -106,7 +108,9 @@ function build(){
   }
  }
 }
+let pending=false;
 function refresh(){
+ send.disabled=!endpoint||pending;
  const a=answers;
  $('response').hidden=!a.type;$('copy-status').textContent='';$('confirm-reset').hidden=true;
  for(const step of steps){
@@ -134,7 +138,7 @@ function refresh(){
     box.querySelector('input,textarea')?.focus({preventScroll:true});
    };
   });
- }else todo.textContent='Отзыв готов к копированию.';
+ }else todo.textContent='Все основные вопросы заполнены.';
  const wave=a.wave?(a.wave_approx?'~':'')+a.wave:'?';
  const tags=[t.code,k?.code,sub?.code||place?.place_code,chosen('city')?.tag,chosen('diff')?.tag,a.wave?'в'+a.wave:''].filter(Boolean).map(x=>'#'+x);
  const lines=['[Осада '+(a.version||'?')+'] '+tags.join(' '),'Вид: '+t.label+(k?' · '+k.code+' — '+k.label:'')];
@@ -148,22 +152,31 @@ function refresh(){
  lines.push('Версия: '+(a.version||'?')+' | Город: '+(a.city||'?')+' | Сложность: '+(a.diff||'?')+' | Волна: '+wave+(a.hero?' | Герой: '+a.hero:''));
  if(a.type==='bug')lines.push('Игра: '+(chosen('save')?.label||'?')+' | Повторяется: '+(a.rep||'?')+' | Мешает: '+(a.imp||'?'));
  for(const f of fields)if(f.step===5&&visible(f))lines.push(f.out+': '+(a[f.id]||'—'));
- const files=fields.filter(f=>f.step===6&&f.answer==='checkbox'&&visible(f)&&a[f.id]).map(f=>f.out);
- if(files.length)lines.push('К сообщению: '+files.join(', '));
+ 
+ 
  if(a.type==='bug'&&a.att_crash)lines.push('Вылет: модуль '+(a.crash_module||'?')+', код '+(a.crash_code||'?')+', смещение '+(a.crash_offset||'?'));
  if(a.contact)lines.push('Связь: '+a.contact);
  result.value=lines.join('\n');
 }
 form.onsubmit=e=>e.preventDefault();
-$('copy-review').onclick=async()=>{
+const status=$('copy-status');
+if(endpoint)$('delivery-note').textContent='Ответы получит автор в закрытом Telegram-канале. Контакт для ответа указывать необязательно.';
+send.onclick=async()=>{
+ if(!endpoint||pending||!answers.type)return;
  const text=result.value;
- try{
-  await navigator.clipboard.writeText(text);
-  if(result.value===text)$('copy-status').textContent='Текст скопирован.';
- }catch{
-  result.focus();result.select();
-  $('copy-status').textContent='Текст выделен. Выберите «Копировать» на устройстве.';
+ if(!fields.some(f=>f.step===5&&visible(f)&&answers[f.id])){
+  status.textContent='Коротко опишите ситуацию своими словами.';
+  fieldsUI.get(fields.find(f=>f.step===5&&visible(f)).id).input.focus();return;
  }
+ if(text.length>4000){status.textContent='Сократите отзыв на '+(text.length-4000)+' символов.';return}
+ pending=true;send.disabled=true;status.textContent='Отправляем…';
+ try{
+  const r=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text}),credentials:'omit',signal:AbortSignal.timeout(18000)});
+  if(!r.ok||(await r.json()).ok!==true)throw Error();
+  status.textContent='Спасибо! Отзыв доставлен.';
+  send.disabled=text===result.value;
+ }catch{status.textContent='Доставка не подтверждена. Ответы сохранены на странице. Попробуйте позже.';send.disabled=false}
+ finally{pending=false}
 };
 $('reset-review').onclick=()=>{$('confirm-reset').hidden=false;$('no-reset').focus()};
 $('no-reset').onclick=()=>{$('confirm-reset').hidden=true;$('reset-review').focus()};

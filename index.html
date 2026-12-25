@@ -9,10 +9,10 @@
 <meta property="og:title" content="Бесконечная осада • Герои Меча и Магии V">
 <meta property="og:description" content="Сколько волн выдержит ваш замок? Новый режим для «Повелителей Орды» с ежедневными осадами и случайными усилениями.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="img/haven-sunset.webp">
+<meta property="og:image" content="img/splash.webp">
 <link rel="icon" href="crest.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/cg.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="img/haven-sunset.webp" as="image" fetchpriority="high">
+<link rel="preload" href="img/splash.webp" as="image" fetchpriority="high">
 <link rel="stylesheet" href="style.css">
 <script defer src="items.js"></script>
 <script defer src="app.js"></script>
@@ -46,9 +46,7 @@
    <div class="eyebrow"><b></b> Герои Меча и Магии V <i></i> Повелители Орды</div>
    <h1 id="title"><span>Бесконечная</span> <span>осада</span></h1>
    <p>Новый режим обороны замка с элементами рогалика. Укрепляйте стены, собирайте армию и отбивайте всё более опасные волны врагов.</p>
-   <div class="actions">
-    <a href="#download" class="btn red action"><svg><use href="#book"/></svg><span>Как запустить</span></a>
-   </div>
+
   </div>
  </div>
  <a class="scroll" href="#about" aria-label="К описанию режима"><span><svg><use href="#next"/></svg></span></a>
@@ -115,20 +113,21 @@
 </section>
 <section class="block" id="author" aria-labelledby="author-title">
  <div class="wrap author-row">
-  <img class="seal" src="crest.svg" width="88" height="100" alt="" loading="lazy">
-  <div>
-   <h2 id="author-title">Об авторе</h2>
-   <p id="author-bio">Гена, он же <a href="https://www.twitch.tv/gangena" target="_blank" rel="noopener noreferrer">Gangena на Twitch</a>, снимал шуточные ролики по третьим «Героям». На стримах он играет в старые добрые игры, а для пятых «Героев» придумал «Бесконечную осаду».</p>
+  <div class="bio"><h2 id="author-title">Об авторе</h2>
+   <p id="author-bio">Гена, он же Гангена, — игровой стример на Twitch и поклонник «Героев Меча и Магии V». На стримах он возвращается к любимым «Героям» и проходит другие игры вместе со зрителями. На создание «Бесконечной осады» его вдохновил режим «Защита столицы» из Disciples II.</p>
   </div>
+  <div class="channels"><a href="https://www.twitch.tv/gangena" target="_blank" rel="noopener noreferrer" aria-label="Twitch — Гангена. Прямые трансляции"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill-rule="evenodd" fill="#aa79ff" stroke="none" d="M3 1h20v14l-6 6h-5l-4 3v-3H2V5zm3 2v14h4v3l3-3h4l4-4V3zm5 3h2v6h-2zm5 0h2v6h-2z"/></svg><span><strong>Гангена</strong><small>Прямые трансляции</small></span></a>
+<a href="https://t.me/gangena_stream" target="_blank" rel="noopener noreferrer" aria-label="Telegram — Gangena Stream. Новости проекта и другой контент"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill-rule="evenodd" fill="#52bfff" stroke="none" d="M22 3Q23 3 22.7 5L19.5 21Q19 23 17 21.5L10 16Q9 15 10 14L18 7Q18 6 17 7L7 13.5Q6 14 5 13.7L1.5 12.5Q0 12 2 11Z"/></svg><span><strong>Gangena Stream</strong><small>Новости проекта и другой контент</small></span></a>
+<a href="https://www.youtube.com/@GangenaLive" target="_blank" rel="noopener noreferrer" aria-label="YouTube — GangenaLive. Записи игр и прохождений"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill-rule="evenodd" fill="#ff5050" stroke="none" d="M12 4C2 4 1 4 1 12S2 20 12 20 23 20 23 12 22 4 12 4M10 8L16 12 10 16Z"/></svg><span><strong>GangenaLive</strong><small>Записи игр и прохождений</small></span></a></div>
  </div>
 </section>
 <section class="block tint" id="download" aria-labelledby="down-head"><div class="wrap">
  <h2 id="down-head">Скачать мод</h2>
  <div class="download-area">
-  <div id="file"><p>Ссылка на скачивание появится здесь, когда сборка будет доступна.</p></div>
+  <div id="file"><a class="btn red" href="https://drive.google.com/file/d/1pO-Q59G-6UtzH2xVSuGzPbHcG0NYvV-J/view?usp=sharing" rel="noopener noreferrer" target="_blank"><svg><use href="#get"/></svg>Скачать с Google Диска</a><small>Heroes V Endless Siege.rar · 1,95 ГБ</small></div>
   <h3 class="howto" id="launch">Как запустить мод</h3>
   <ol class="steps">
-   <li id="first-step">Откройте папку «Бесконечной осады» и запустите <code>bin\H5_Game_TD.exe</code>.</li>
+   <li id="first-step">Распакуйте архив в отдельную папку. Откройте папку «Бесконечной осады» и запустите <code>bin\H5_Game_TD.exe</code>.</li>
    <li>В главном меню нажмите <strong>«Оборонять замок»</strong>. Выберите город, сложность и героя.</li>
    <li>Подготовьте город к первой атаке и нажмите <strong>«Конец хода»</strong>. Чтобы позже вернуться к последнему забегу, выберите «Продолжить» в главном меню.</li>
   </ol>
@@ -137,17 +136,15 @@
 <section class="block" id="feedback" aria-labelledby="feedback-title">
  <div class="wrap">
   <h2 id="feedback-title">Обратная связь</h2>
-  <p class="intro">Выберите тему и отметьте подходящие варианты. Мы соберём из ответов готовый текст. Его можно скопировать, отправка пока недоступна.</p>
+  <p class="intro">Выберите тему и отметьте подходящие варианты. Укажите волну, если помните её номер, и коротко опишите ситуацию.</p>
   <form id="survey" autocomplete="off" aria-label="Отзыв об игре">
    <div id="topics"></div>
    <div id="response" hidden>
     <div id="questions"></div>
-    <aside id="summary" aria-labelledby="review-title">
-     <h3 id="review-title">Готовый текст</h3>
-     <textarea id="result" aria-labelledby="review-title" readonly rows="10" spellcheck="false"></textarea>
+    <div id="review-end">
      <p id="todo"></p>
      <div class="review-actions">
-      <button class="btn outline" type="button" id="copy-review"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 8h12v14H8zM15 5V2H3v14h2"/></svg>Скопировать</button>
+      <button class="btn red" type="button" id="send-review" disabled>Отправить</button>
       <button type="button" id="reset-review">Очистить</button>
      </div>
      <div id="confirm-reset" hidden>Очистить все ответы?
@@ -155,9 +152,8 @@
       <button type="button" id="no-reset">Отмена</button>
      </div>
      <span role="status" id="copy-status"></span>
-     <p class="notice">Сайт пока не отправляет отзывы. Скопируйте текст и сохраните его у себя.</p>
-    </aside>
-    <a class="review-jump" href="#summary">К готовому тексту</a>
+     <p class="notice" id="delivery-note">Приём отзывов пока не подключён. Ответы остаются на этом устройстве.</p>
+    </div>
    </div>
   </form>
  </div>
