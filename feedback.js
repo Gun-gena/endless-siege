@@ -1,6 +1,6 @@
 (()=>{
 'use strict';
-const endpoint='';
+const endpoint='https://endless-siege-feedback.3-14lot1997.workers.dev/';
 const send=document.getElementById('send-review');
 const steps=siegeQuestions.map(step=>step.step===6?{...step,title:'Сведения о вылете',show_if:{type:['bug']},fields:step.fields.filter(f=>!['att_save','att_shot'].includes(f.id))}:step), fields=steps.flatMap(s=>s.fields);
 const $=id=>document.getElementById(id), form=$('survey'), result={value:''};
