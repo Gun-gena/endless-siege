@@ -2,6 +2,10 @@
 'use strict';
 const endpoint='https://endless-siege-feedback.3-14lot1997.workers.dev/';
 const send=document.getElementById('send-review');
+siegeQuestions.find(s=>s.step===4).fields.unshift(
+ {id:'os',question:'Операционная система (по желанию)',answer:'one',required:false,show_if:{type:['bug']},options:['Windows 11','Windows 10','Windows 8 / 8.1','Windows 7','Linux / SteamOS','macOS','Другая','Не знаю'].map(label=>({label}))},
+ {id:'os_detail',question:'Название и версия системы',answer:'text',required:false,placeholder:'Например, Windows XP',show_if:{type:['bug'],os:['Другая']}}
+);
 const steps=siegeQuestions.map(step=>step.step===6?{...step,title:'Сведения о вылете',show_if:{type:['bug']},fields:step.fields.filter(f=>!['att_save','att_shot'].includes(f.id))}:step), fields=steps.flatMap(s=>s.fields);
 const $=id=>document.getElementById(id), form=$('survey'), result={value:''};
 const sections=new Map(),fieldsUI=new Map();
@@ -150,6 +154,7 @@ function refresh(){
   lines.push('Где: '+where);
  }
  lines.push('Версия: '+(a.version||'?')+' | Город: '+(a.city||'?')+' | Сложность: '+(a.diff||'?')+' | Волна: '+wave+(a.hero?' | Герой: '+a.hero:''));
+ if(a.type==='bug'&&a.os)lines.push('ОС: '+(a.os==='Другая'&&a.os_detail?a.os_detail:a.os));
  if(a.type==='bug')lines.push('Игра: '+(chosen('save')?.label||'?')+' | Повторяется: '+(a.rep||'?')+' | Мешает: '+(a.imp||'?'));
  for(const f of fields)if(f.step===5&&visible(f))lines.push(f.out+': '+(a[f.id]||'—'));
  
