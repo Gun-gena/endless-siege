@@ -160,7 +160,7 @@ function refresh(){
 }
 form.onsubmit=e=>e.preventDefault();
 const status=$('copy-status');
-if(endpoint)$('delivery-note').textContent='Ответы получит автор в закрытом Telegram-канале. Контакт для ответа указывать необязательно.';
+if(endpoint)$('delivery-note').textContent='Ответы получит автор в закрытом репозитории GitHub. Контакт для ответа указывать необязательно.';
 send.onclick=async()=>{
  if(!endpoint||pending||!answers.type)return;
  const text=result.value;

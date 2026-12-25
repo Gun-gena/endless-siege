@@ -351,3 +351,16 @@ h1{font-size:11.25vw}
 #author-bio{text-wrap:pretty}
 #file .btn{padding:12px 17px;font-size:1rem}
 }
+
+.art{background-image:url(img/splash.webp?v=6)}
+.channels{display:grid;grid-template-columns:1fr}
+.channels strong{font:700 1.72rem/1.05 var(--head)}
+.channels a{gap:20px;align-items:center}
+.channels svg{width:32px;height:32px}
+.channels a:after{content:"↗";margin-left:auto;color:var(--gold)}
+.channels a+a{border-top:1px solid var(--edge)}
+#author-bio{font-size:1.16rem;max-width:53ch}
+img[src*="mage_wand"]{filter:url(#clean) saturate(2.1) contrast(1.18) brightness(1.3) drop-shadow(0 0 5px #ef962c55)!important}
+#relic-img[src*="mage_wand"]{width:68%;height:auto;transform:translate(3%,-2%)}
+
+#file .btn{margin:6px 5px;width:min(300px,96%);justify-content:center}
