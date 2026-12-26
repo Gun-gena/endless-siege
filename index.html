@@ -19,6 +19,12 @@
 <script defer src="app.js"></script>
 <script defer src="questions.js"></script>
 <script defer src="feedback.js?v=8"></script>
+<style>
+#file{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+#file .btn{margin:0 auto;width:min(100%,340px)}
+#file p{margin:12px auto 0;font-size:1rem;line-height:1.55;max-width:39ch}
+@media(max-width:760px){#file{grid-template-columns:1fr}}
+</style>
 </head>
 <body id="top">
 <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true"><defs>
@@ -125,10 +131,16 @@
 <section class="block tint" id="download" aria-labelledby="down-head"><div class="wrap">
  <h2 id="down-head">Скачать мод</h2>
  <div class="download-area">
-  <div id="file"><a class="btn red" href="https://drive.google.com/file/d/1pO-Q59G-6UtzH2xVSuGzPbHcG0NYvV-J/view?usp=sharing" rel="noopener noreferrer" target="_blank"><svg><use href="#get"/></svg>Скачать с Google Диска</a></div>
-  <h3 class="howto" id="launch">Как запустить мод</h3>
+  <div id="file">
+   <div><a class="btn red" href="https://drive.google.com/file/d/1pO-Q59G-6UtzH2xVSuGzPbHcG0NYvV-J/view?usp=sharing" rel="noopener noreferrer" target="_blank"><svg><use href="#get"/></svg>Скачать полную версию</a>
+    <p>На Google Диске — полная игра с установленным модом. Распакуйте архив в отдельную папку.</p></div>
+   <div><a class="btn red" href="https://github.com/Gun-gena/endless-siege/releases/download/steam-v0.1/Endless.Siege.v0.1.for.Steam.version.rar"><svg><use href="#get"/></svg>Скачать патч для Steam</a>
+    <p>Архив с GitHub содержит только файлы мода. Перенесите их в папку русской Steam-версии «Повелителей Орды» 3.1.</p></div>
+  </div>
+  <h3 class="howto" id="launch">Как установить и запустить мод</h3>
   <ol class="steps">
-   <li id="first-step">Распакуйте архив в отдельную папку. Откройте папку «Бесконечной осады» и запустите <code>bin\H5_Game_TD.exe</code>.</li>
+   <li id="first-step"><strong>Полная версия.</strong> Откройте распакованную папку «Бесконечной осады».<br><strong>Патч для Steam.</strong> В Steam нажмите правой кнопкой на игру и выберите «Управление» → «Просмотреть локальные файлы». Рекомендуем скопировать папку игры в отдельное место (понадобится около 2,5 ГБ). Откройте папку внутри архива и перенесите всё её содержимое в копию игры, туда, где уже есть <code>bin</code> и <code>data</code>.</li>
+   <li>В папке игры с модом запустите <code>bin\H5_Game_TD.exe</code>.</li>
    <li>В главном меню нажмите <strong>«Оборонять замок»</strong>. Выберите город, сложность и героя.</li>
    <li>Подготовьте город к первой атаке и нажмите <strong>«Конец хода»</strong>. Чтобы позже вернуться к последнему забегу, выберите «Продолжить» в главном меню.</li>
   </ol>
